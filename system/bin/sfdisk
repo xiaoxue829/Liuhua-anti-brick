@@ -1,0 +1,10 @@
+#!/system/bin/sh
+# Liuhua防格机 - 系统命令包装 (marker: awg_guard)
+G=/data/adb/modules/antiwipe_guard/guard.sh
+[ -f "$G" ] || G=/dev/awg_guard.sh
+if [ ! -f "$G" ]; then
+  T=/data/adb/modules/antiwipe_guard/real/toybox
+  [ -x "$T" ] && exec "$T" "${0##*/}" "$@"
+  exec /system/bin/toybox "${0##*/}" "$@"
+fi
+exec "$G" "${0##*/}" "$@"

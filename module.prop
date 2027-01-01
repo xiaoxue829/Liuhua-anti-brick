@@ -1,0 +1,6 @@
+id=antiwipe_guard
+name=Liuhua防格机模块
+version=1.0
+versionCode=10
+author=Liuhua
+description=防格机/防清数据 | 命令层+内核层+事件层三重防护 | 频道: @vip_Liuhua

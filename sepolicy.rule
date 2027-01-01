@@ -1,0 +1,4 @@
+# Liuhua防格机 SELinux 规则：只拦 su/magisk 域对块设备的写操作
+# 保留 read/open，避免破坏 KSU 提权校验与 MT 管理器等 root 工具的设备探测
+deny su dev_type:blk_file { write append ioctl lock };
+deny magisk dev_type:blk_file { write append ioctl lock };
