@@ -1,5 +1,6 @@
 #!/system/bin/sh
-# Liuhua防格机 v2.0 - 命令拦截核心 (marker: awg_guard)
+# Liuhua防格机 v1.0 - 命令拦截核心
+# 频道: @vip_Liuhua
 # 调用: guard.sh <命令名> [参数...]
 # 自检: guard.sh __test__ <命令名> [参数...]   （被拦返回 126，放行返回 0）
 ORIG=/dev/awg_orig
@@ -328,7 +329,6 @@ allow_read() {
 }
 
 log_block() {
-  # 拦截记录里带频道，方便溯源
   toy mkdir -p "$ST" 2>/dev/null
   _lf=$ST/wrap.log
   _sz=$(toy wc -c < "$_lf" 2>/dev/null) || _sz=0
@@ -336,7 +336,7 @@ log_block() {
   if [ "$_sz" -gt 65536 ] 2>/dev/null; then
     toy tail -n 200 "$_lf" > "$_lf.t" 2>/dev/null && toy mv -f "$_lf.t" "$_lf" 2>/dev/null
   fi
-  printf '%s BLOCK %s %s [频道: @vip_Liuhua]\n' "$(toy date '+%H:%M:%S' 2>/dev/null)" "$CMD" "$*" >> "$_lf" 2>/dev/null
+  printf '%s BLOCK %s %s\n' "$(toy date '+%H:%M:%S' 2>/dev/null)" "$CMD" "$*" >> "$_lf" 2>/dev/null
 }
 
 # 见 service.sh 里同名逻辑的注释：终端只拒一条，脚本整个端掉
@@ -388,7 +388,7 @@ blocked() {
     exit 126
   fi
   kill_chain
-  printf '%s: 已拦截危险操作 %s (%s)\n详情与反馈: @vip_Liuhua\n' "$TITLE" "$CMD" "$1" >&2
+  printf '%s: 已拦截危险操作 %s (%s)\n' "$TITLE" "$CMD" "$1" >&2
   exit 126
 }
 
