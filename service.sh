@@ -1,6 +1,7 @@
 #!/system/bin/sh
 #
-# Liuhua防格机 v2.1  频道: @vip_Liuhua
+# Liuhua防格机 v1.0
+# 频道: @vip_Liuhua
 # 起因是网上那些"一键格机"脚本把朋友们的机子清空了，救不回来。
 # 参考了游龙、antiformat、antiwipe 的思路，谢过。
 # 拦截分三层：命令入口、内核 ro、事件补救。
@@ -288,7 +289,7 @@ kill_tree() {
 hit() {
   [ "$KILL" = 1 ] || { log BLOCK "$2 pid=$1 kill=0"; return 0; }
   log BLOCK "$2 pid=$1"
-  alert "$TITLE 拦截" "$2 | 频道: @vip_Liuhua"
+  alert "$TITLE 拦截" "$2"
   kill_tree "$1"
 }
 
@@ -751,7 +752,7 @@ supervisor() {
   trap '' TERM INT HUP
   start_inotify
   ensure_watchdog
-  log START "频道: @vip_Liuhua pid=$$ cmd=$SCAN_CMD fd=$SCAN_FD lock=$HARD_LOCK quarantine=$QUARANTINE"
+  log START "pid=$$ cmd=$SCAN_CMD fd=$SCAN_FD lock=$HARD_LOCK quarantine=$QUARANTINE"
   N=0
   while true; do
     if [ -f "$MODDIR/disable" ] && [ ! -f "$S/user_disabled" ]; then
