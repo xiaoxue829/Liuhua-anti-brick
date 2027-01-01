@@ -1,4 +1,4 @@
-# Liuhua防格机 - 开机早期入口  频道: @vip_Liuhua
+# Liuhua防格机 - 开机早期入口
 MODDIR=${0%/*}
 
 # 先把真实 toybox 注进 tmpfs，保证 guard 在任何情况下都有可用执行入口
