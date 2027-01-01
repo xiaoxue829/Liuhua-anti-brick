@@ -1,5 +1,5 @@
 SKIPUNZIP=1
-# Liuhua防格机  频道: @vip_Liuhua
+# Liuhua防格机
 MODDIR=${MODPATH}
 
 ui_print "Liuhua防格机模块 v1.0"
