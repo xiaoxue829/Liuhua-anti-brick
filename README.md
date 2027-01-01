@@ -1,6 +1,4 @@
-# Liuhua防格机模块 v1.0
-
-**频道: @vip_Liuhua**
+# Liuhua防格机模块
 
 手机 Root 后最怕什么？一条 `rm -rf /data` 或一个"一键清理"脚本，几秒钟机子就废了。
 
@@ -19,7 +17,7 @@ Magisk / KernelSU / APatch 通刷。刷入重启即生效，无需配置。
 ## 常用命令
 
 ```
-sh /data/adb/modules/antiwipe_guard/service.sh status   # 看状态
+sh /data/adb/modules/antiwipe_guard/service.sh status    # 看状态
 sh /data/adb/modules/antiwipe_guard/service.sh log      # 看拦截记录
 sh /data/adb/modules/antiwipe_guard/service.sh unlock 5 # 刷机前临时放行 5 分钟
 ```
@@ -29,5 +27,3 @@ sh /data/adb/modules/antiwipe_guard/service.sh unlock 5 # 刷机前临时放行 
 - 拦截只针对 root 环境，不影响普通 App 使用
 - 需要刷机 / OTA 时先执行 unlock，完事重启自动恢复防护
 - 纯本地运行，无联网、无上传
-
-**反馈与更新: @vip_Liuhua**
